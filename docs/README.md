@@ -20,6 +20,7 @@ This folder holds the research behind the plan to open a **specialty coffee shop
 | 8 | [08-marketing.md](08-marketing.md) | Positioning, channels, loyalty, Miami event calendar, launch plan | Marketing |
 | 9 | [09-risks.md](09-risks.md) | Ranked risk register, mitigations, kill criteria | Risk / strategy lead |
 | — | [expert-roster.md](expert-roster.md) | Expert agent roles, job descriptions, and skills matrix | Engagement lead |
+| — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: orchestrator, single expert, whole team | Everyone |
 
 ## Key numbers at a glance
 
