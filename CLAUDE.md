@@ -10,6 +10,8 @@ This repository holds an **expert advisory team of Claude Code subagents** that 
 | `docs/expert-roster.md` | The roles, one-line job descriptions, and the skills matrix the team was built from |
 | `.claude/agents/` | 24 project subagents: 22 domain experts + `orchestrator` + `agent-architect` |
 | `.claude/skills/<name>/SKILL.md` | 33 project skills, preloaded into agents through each agent's `skills:` list |
+| `knowledge/<agent-name>/` | Each agent's private knowledge folder (quotes, drafts, notes). The agent reads it before every answer; its README says what belongs there. |
+| `docs/agent-brains.md` | Each agent's model (opus / sonnet / haiku), the reason for it, and its persona (name, voice, working style) |
 | `scripts/validate_team.py` | Checks agents and skills: frontmatter, skill wiring, names, team size, routing directory |
 
 ## How to use the team
@@ -55,6 +57,9 @@ This repository holds an **expert advisory team of Claude Code subagents** that 
 | `kpi-analyst` | KPIs, dashboards, alerts against kill criteria |
 
 ## How the pieces fit
+
+- **Knowledge folders.** Drop project-specific documents into `knowledge/<agent-name>/`, for example a roaster quote into `knowledge/coffee-sourcing-specialist/` or a lease draft into `knowledge/business-lease-attorney/`. The agent reads its whole folder before answering. Newer, more specific documents there override `docs/`. Don't commit secrets or sensitive personal data.
+- **Brains and personas.** Agents doing strategy, legal or finance judgment run on **opus**; most specialists on **sonnet**; fast lookup and reporting roles on **haiku**. Each agent has a first name, voice and working style. See `docs/agent-brains.md`.
 
 - Every expert preloads `miami-coffee-project-brief`, which holds the research map, key numbers, labeling conventions and the standard answer format. Each expert also preloads its domain skills. Shared skills (for example `web-research-citation`, `financial-modeling`, `menu-pricing-cogs`) are written once and used by several agents. See the matrix in `docs/expert-roster.md`.
 - Experts have `disallowedTools: Agent`, so **only the orchestrator delegates**. This keeps routing in one place. The orchestrator's directory of experts lives in the `expert-team-routing` skill.

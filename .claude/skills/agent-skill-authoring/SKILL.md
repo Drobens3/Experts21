@@ -25,9 +25,13 @@ Based on the official docs: https://code.claude.com/docs/en/sub-agents and https
 - Keep the body concise, actionable and under 500 lines. Move long reference material into supporting files in the skill folder.
 
 ## Checklist when adding or changing anything
-1. Write or edit the file(s), following the patterns of the existing ones (role, mission, docs, responsibilities, rules, hand-offs, output).
+1. Write or edit the file(s), following the patterns of the existing ones (role, persona, mission, docs, responsibilities, rules, hand-offs, output). Every agent needs:
+   - a `model:` choice: opus for deep strategy, legal or finance judgment; sonnet for most specialist work; haiku for fast, simple lookups;
+   - a Persona section: a unique first name, a voice, a working style;
+   - the step-0 instruction to read `knowledge/<name>/` before answering;
+   - a `knowledge/<name>/README.md` describing what documents belong there.
 2. Wire skills: add the skill to each agent's `skills:` list that should use it.
-3. Update `docs/expert-roster.md` (roles table and skills matrix).
+3. Update `docs/expert-roster.md` (roles table and skills matrix) and `docs/agent-brains.md` (model, persona).
 4. Update the directory in `.claude/skills/expert-team-routing/SKILL.md`.
 5. Update the team tables in `CLAUDE.md`.
 6. **Validate:**

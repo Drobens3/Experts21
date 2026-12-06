@@ -21,7 +21,7 @@ description: "Shared project context for the Miami specialty coffee shop engagem
 | Risks | `docs/09-risks.md` |
 | Expert roster & skills | `docs/expert-roster.md` |
 
-Read the relevant file(s) before answering. Do not re-research facts that are already there unless they may be stale.
+Each agent also has a private knowledge folder, `knowledge/<agent-name>/`, holding project-specific documents (quotes, drafts, notes). Read it first, then the relevant `docs/` file(s), before answering. Do not re-research facts that are already there unless they may be stale.
 
 ## Key numbers (Dec 2026)
 - Specialty coffee past-day reach: 47% of U.S. adults. Miami is the #3 coffee city (WalletHub 2026).

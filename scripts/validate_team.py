@@ -2,7 +2,8 @@
 """Validate the expert team: subagents in .claude/agents and skills in .claude/skills.
 
 Checks that frontmatter parses, required fields exist, every preloaded skill exists,
-names are unique, the team size is 10-50, and every agent appears in the routing directory.
+names are unique, the team size is 10-50, every agent appears in the routing directory,
+has a valid model matching docs/agent-brains.md, a Persona section, and a knowledge folder it reads.
 Run from the repository root:  python3 scripts/validate_team.py
 """
 import os
@@ -91,6 +92,14 @@ for f in sorted(os.listdir(AGENTS)):
             errors.append(f"agent {name}: skill {s} has disable-model-invocation and cannot be preloaded")
     if not body.strip():
         errors.append(f"agent {name}: empty system prompt")
+    if fm.get("model") not in ("opus", "sonnet", "haiku"):
+        errors.append(f"agent {name}: model must be opus, sonnet or haiku (got {fm.get('model')!r})")
+    if not os.path.isfile(os.path.join(ROOT, "knowledge", name, "README.md")):
+        errors.append(f"agent {name}: missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"agent {name}: system prompt does not tell it to read knowledge/{name}/")
+    if "## Persona" not in body:
+        errors.append(f"agent {name}: missing Persona section")
 
 if not 10 <= len(agents) <= 50:
     errors.append(f"team size {len(agents)} is outside 10-50")
@@ -110,6 +119,16 @@ if os.path.isfile(claude_md):
     for name in agents:
         if f"`{name}`" not in ctext:
             warnings.append(f"agent {name}: not listed in CLAUDE.md")
+
+brains = os.path.join(ROOT, "docs", "agent-brains.md")
+if os.path.isfile(brains):
+    btext = open(brains, encoding="utf-8").read()
+    for name, fm in agents.items():
+        row = next((l for l in btext.splitlines() if l.startswith(f"| `{name}` |")), None)
+        if row is None:
+            errors.append(f"agent {name}: missing from docs/agent-brains.md")
+        elif f"**{fm.get('model')}**" not in row:
+            errors.append(f"agent {name}: model in docs/agent-brains.md does not match the agent file")
 
 for w in warnings:
     print("WARN ", w)
