@@ -19,6 +19,7 @@ This folder holds the research behind the plan to open a **specialty coffee shop
 | 7 | [07-staffing.md](07-staffing.md) | Team structure, wages, labor law, hiring and retention | HR / operations |
 | 8 | [08-marketing.md](08-marketing.md) | Positioning, channels, loyalty, Miami event calendar, launch plan | Marketing |
 | 9 | [09-risks.md](09-risks.md) | Ranked risk register, mitigations, kill criteria | Risk / strategy lead |
+| — | [expert-roster.md](expert-roster.md) | Expert agent roles, job descriptions, and skills matrix | Engagement lead |
 
 ## Key numbers at a glance
 
