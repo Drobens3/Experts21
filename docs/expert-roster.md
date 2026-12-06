@@ -67,3 +67,53 @@ The advisory team for the consultant. **Each role is meant to become one agent.*
 ## Shared skills (used by 4 or more agents)
 
 These skills are worth building once and reusing across agents: **Web research (8 agents)**, **Financial modeling (5)**, **Geospatial / site analysis (4)**, **Competitor tracking (4)**, **Cost estimation (4)**, **Florida regulatory knowledge (4)**, **Labor law (4)**, **Food safety (4)**, **Equipment & workflow (4)**, **Coffee sourcing (4)**, **Menu pricing & COGS (4)**, **SOP writing (4)**, **KPI analytics (4)**, **Risk & insurance (4)**.
+
+## Implementation (Claude Code)
+
+This roster is built as project subagents in `.claude/agents/` and project skills in `.claude/skills/`. See [CLAUDE.md](../CLAUDE.md) for how to use them.
+
+- **Agent file names:** ENG `engagement-lead`, MKT `market-research-analyst`, CUS `customer-brand-strategist`, CMP `competitive-intelligence-analyst`, SITE `site-real-estate-advisor`, FIN `financial-analyst`, CAP `funding-capital-advisor`, TAX `accountant-tax-advisor`, LAW `business-lease-attorney`, REG `permitting-compliance-specialist`, BLD `architect-buildout-manager`, EQP `equipment-workflow-specialist`, COF `coffee-sourcing-specialist`, BEV `beverage-program-director`, FOOD `food-program-advisor`, OPS `operations-manager`, HR `hr-labor-advisor`, MKG `marketing-social-strategist`, PR `pr-community-events-manager`, TECH `technology-ordering-specialist`, RISK `risk-insurance-advisor`, DATA `kpi-analyst`.
+- **Skill folder names, in table order 1–30:**
+  1. `web-research-citation`
+  2. `demographic-tourism-analysis`
+  3. `geospatial-site-analysis`
+  4. `competitor-tracking`
+  5. `customer-research-personas`
+  6. `financial-modeling`
+  7. `cost-estimation-budgeting`
+  8. `commercial-lease-analysis`
+  9. `funding-loan-structuring`
+  10. `contract-drafting-review`
+  11. `florida-miami-regulatory`
+  12. `tax-compliance`
+  13. `labor-law-payroll`
+  14. `food-safety-sanitation`
+  15. `buildout-management`
+  16. `equipment-workflow-design`
+  17. `coffee-sourcing-commodities`
+  18. `menu-recipe-development`
+  19. `menu-pricing-cogs`
+  20. `labor-scheduling`
+  21. `hiring-training-retention`
+  22. `sop-playbook-writing`
+  23. `brand-bilingual-copywriting`
+  24. `social-media-content`
+  25. `loyalty-crm-ordering`
+  26. `pr-events-partnerships`
+  27. `pos-tech-stack`
+  28. `kpi-dashboards`
+  29. `risk-insurance-planning`
+  30. `project-planning-synthesis`
+
+### Added beyond the roster
+
+| Agent | Job | Skills |
+|---|---|---|
+| `orchestrator` | Takes any question, decides which experts to bring in, runs them in parallel or in sequence, and returns one combined answer | `miami-coffee-project-brief`, `expert-team-routing`, `project-planning-synthesis` |
+| `agent-architect` | Meta agent: creates new agents and skills and improves existing ones | `agent-skill-authoring`, `expert-team-routing`, `miami-coffee-project-brief` |
+
+| Skill | Purpose | Used by |
+|---|---|---|
+| `miami-coffee-project-brief` | Shared context: research map, key numbers, labels, answer format | All 24 agents |
+| `expert-team-routing` | Expert directory, routing rules, delegation template | `orchestrator`, `agent-architect` |
+| `agent-skill-authoring` | How to write, wire and validate agents and skills | `agent-architect` |
