@@ -7,6 +7,7 @@ There are three ways to use the expert team, depending on the question:
 | One combined answer that draws on several experts | **The orchestrator**, which picks and coordinates the experts |
 | A quick answer from one specialist | **A single expert agent**, by name |
 | The orchestrator for a whole working session | **`claude --agent orchestrator`** |
+| A chat window in the browser | **The web app** in `web/` (see [web/README.md](../web/README.md)) |
 
 The team list is in [CLAUDE.md](../CLAUDE.md), and the research the experts use is in [docs/README.md](README.md).
 

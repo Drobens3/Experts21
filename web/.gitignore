@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+src/generated/
+netlify/functions/_generated/
+.env

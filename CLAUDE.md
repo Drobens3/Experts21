@@ -12,6 +12,8 @@ This repository holds an **expert advisory team of Claude Code subagents** that 
 | `.claude/skills/<name>/SKILL.md` | 33 project skills, preloaded into agents through each agent's `skills:` list |
 | `knowledge/<agent-name>/` | Each agent's private knowledge folder (quotes, drafts, notes). The agent reads it before every answer; its README says what belongs there. |
 | `docs/agent-brains.md` | Each agent's model (opus / sonnet / haiku), the reason for it, and its persona (name, voice, working style) |
+| `web/` | React web app for chatting with the team (sidebar of agents, "Ask the whole team" through the orchestrator). Claude is called from a Netlify Function; deploy steps in `web/README.md` |
+| `netlify.toml` | Netlify build settings for `web/` |
 | `scripts/validate_team.py` | Checks agents and skills: frontmatter, skill wiring, names, team size, routing directory |
 
 ## How to use the team
@@ -25,6 +27,7 @@ This repository holds an **expert advisory team of Claude Code subagents** that 
   Or, in a normal session, say "Use the orchestrator agent to …", or type `@` and pick `orchestrator`. It chooses the experts, runs them in parallel or in sequence, reconciles their answers and returns one combined answer.
 - **Ask one expert directly** when the question is clearly in one area, for example: "Use the financial-analyst agent to rerun break-even at $60/sf rent."
 - **Change the team** with the meta agent: "Use the agent-architect agent to add a sustainability expert" or "improve the menu-pricing-cogs skill."
+- **In a browser:** deploy `web/` to Netlify (see `web/README.md`) and chat with any expert or the whole team. The web app reads the agents, skills and knowledge folders at build time, so redeploy after changing them.
 - Skills can also be invoked directly with `/skill-name` (for example `/financial-modeling`), or Claude loads them automatically when relevant.
 
 ## The team

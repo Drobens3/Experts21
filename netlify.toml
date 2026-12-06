@@ -1,0 +1,17 @@
+# Netlify builds the Experts21 web app (web/) with no extra settings in the Netlify UI.
+# The only thing you add in Netlify is the ANTHROPIC_API_KEY environment variable.
+[build]
+  base = "web"                      # paths below are relative to web/
+  command = "npm run build"         # reads ../.claude/agents, ../.claude/skills, ../knowledge and ../docs, then builds React
+  publish = "dist"
+  functions = "netlify/functions"
+  # Rebuild when the team, knowledge or research changes, not only web/. Netlify skips a build
+  # only when this exits 0, and "git diff --quiet" exits 1 when any of these paths changed.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../.claude ../knowledge ../docs ../netlify.toml"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"          # bundles the generated prompts JSON into the function
+
